@@ -1,12 +1,6 @@
 # Task Manager — Clean Working Version
 
-This is a rebuilt, verified-correct copy of your project:
-- Correct backend (no more mismatched `auth.js` files, no more broken `.env`)
-- Your teammate's new frontend (`index.html`, `app.js`, `style.css`) wired in
-  and already talking to the right API endpoints
-- A working `.env` is already included, pre-filled with the values you were
-  using (Postgres password `5885`, database `task_manager`, and a real JWT
-  secret) — you do NOT need to redo the `.env` setup
+
 
 ## How to run it
 
