@@ -1,58 +1,149 @@
-# Task Manager — Clean Working Version
+# Task Manager
 
+A full-stack Task Management Application designed to help users organize, manage, and track their daily tasks through a clean and user-friendly interface.
 
+## Overview
 
-## How to run it
+Task Manager is a web application that allows users to create an account, securely log in, and manage their personal tasks.
 
-1. Unzip this folder anywhere (e.g. Desktop or Documents — avoid folder
-   names with `(1)`, `(2)`, spaces, or parentheses if possible, since those
-   caused confusion earlier)
-2. Open the folder in VS Code
-3. Open a terminal (`` Ctrl+` ``) and run:
-   ```
-   npm install
-   ```
-4. Make sure your `task_manager` database and its tables already exist in
-   PostgreSQL. If you're not sure, open `schema.sql` in the VS Code
-   PostgreSQL extension, connect to the `task_manager` database, and run it
-   — it's safe to run again even if the tables already exist.
-5. Run:
-   ```
-   npm run dev
-   ```
-6. Confirm you see:
-   ```
-   Server running on http://localhost:3000
-   ```
-7. Open your browser to `http://localhost:3000` — this now loads your
-   teammate's new frontend directly (no separate frontend server needed).
+The project combines a responsive frontend with a RESTful backend API and a PostgreSQL database to provide a structured task management experience.
 
-## If port 3000 is already in use
+## Features
 
-Find and stop whatever's using it first:
-```
-netstat -ano | findstr :3000
-taskkill /PID <the number from the line above> /F
-```
-Then run `npm run dev` again.
+- **User Authentication:** Register and log in securely using JWT authentication.
+- **Task Management:** Create, view, update, and delete tasks (CRUD operations).
+- **Database Integration:** Store and manage application data using PostgreSQL.
+- **Security:** JWT-based authentication and rate limiting to help protect API endpoints.
+- **Responsive Interface:** Simple and user-friendly frontend.
+- **REST API:** Organized backend endpoints for authentication and task operations.
 
-## Project structure
+## Tech Stack
 
-```
-├── .env                  ← already filled in, real values
-├── .env.example           ← template, for reference only
-├── app.js                 ← Express app setup, serves the frontend
-├── server.js               ← starts the server
-├── db.js                   ← PostgreSQL connection
-├── schema.sql               ← run this once to create tables
+| Technology | Purpose |
+|---|---|
+| HTML5 | Frontend structure |
+| CSS3 | Styling and responsive design |
+| JavaScript | Frontend functionality |
+| Node.js | Backend runtime |
+| Express.js | REST API and server |
+| PostgreSQL | Database |
+| JWT | Authentication |
+| npm | Package management |
+
+## Project Structure
+
+```text
+Task-Manager/
+│
 ├── middleware/
-│   ├── auth.js              ← checks if you're logged in (JWT)
-│   └── rateLimiter.js         ← blocks brute-force attempts
+│   ├── auth.js
+│   └── rateLimiter.js
+│
 ├── routes/
-│   ├── auth.js               ← register/login endpoints
-│   └── tasks.js               ← task CRUD endpoints
-└── frontend/
-    ├── index.html              ← your teammate's new UI
-    ├── app.js                   ← talks to the API above
-    └── style.css
+│   ├── auth.js
+│   └── tasks.js
+│
+├── frontend/
+│   ├── index.html
+│   ├── app.js
+│   └── style.css
+│
+├── app.js
+├── server.js
+├── db.js
+├── schema.sql
+├── .env.example
+├── .gitignore
+└── package.json
 ```
+
+## Getting Started
+
+Follow these instructions to run the project locally.
+
+### Prerequisites
+
+Make sure you have installed:
+
+- [Node.js](https://nodejs.org/)
+- npm
+- [PostgreSQL](https://www.postgresql.org/)
+
+### Installation
+
+**1. Clone the repository**
+
+```bash
+git clone YOUR_REPOSITORY_URL
+```
+
+**2. Navigate to the project directory**
+
+```bash
+cd Task-Manager
+```
+
+**3. Install dependencies**
+
+```bash
+npm install
+```
+
+**4. Configure environment variables**
+
+Create a `.env` file based on `.env.example` and provide your own database credentials and application configuration.
+
+**5. Set up the database**
+
+Create a PostgreSQL database and execute the SQL commands in `schema.sql` to initialize the required tables.
+
+**6. Start the development server**
+
+```bash
+npm run dev
+```
+
+**7. Open the application**
+
+Visit:
+
+```text
+http://localhost:3000
+```
+
+## API Endpoints
+
+### Authentication
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Create a new account |
+| POST | `/api/auth/login` | Authenticate a user |
+
+### Tasks
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/tasks` | Retrieve tasks |
+| POST | `/api/tasks` | Create a task |
+| PUT | `/api/tasks/:id` | Update a task |
+| DELETE | `/api/tasks/:id` | Delete a task |
+
+## Security Considerations
+
+- Passwords should be stored securely using password hashing.
+- JWT authentication protects authorized routes.
+- Rate limiting helps reduce brute-force login attempts.
+- Environment variables are used to keep sensitive configuration out of source code.
+
+## Future Improvements
+
+- Task deadlines and priority levels.
+- Task filtering and search.
+- Task status tracking.
+- Dashboard with task statistics.
+- Improved UI and user experience.
+
+## Author
+
+Developed as a full-stack development project to practice
